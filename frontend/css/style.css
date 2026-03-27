@@ -1,0 +1,31 @@
+/* Custom spacing and utility classes */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: none;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #0d6efd !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Badge custom colors for Job Status */
+.badge-open { background-color: #198754; }      /* Success Green */
+.badge-assigned { background-color: #0dcaf0; }  /* Info Blue */
+.badge-completed { background-color: #ffc107; color: #000;} /* Warning Yellow */
+.badge-paid { background-color: #6c757d; }      /* Secondary Gray */
