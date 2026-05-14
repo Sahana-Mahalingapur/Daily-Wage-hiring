@@ -1,0 +1,16 @@
+[
+  {
+    "_id": "69c6cb6e77d282814743ffbe",
+    "name": "Sahana ",
+    "email": "mahalingapursahana@gmail.com",
+    "password": "$2b$10$Q5oQV33SO0VELvND27VhN.CWSl1bDdOl.5TJoyrsFuQgESHjZA36y",
+    "role": "employer",
+    "phone": "8431277896",
+    "skills": [],
+    "expectedWage": 0,
+    "isAvailable": true,
+    "createdAt": "2026-03-27T18:24:46.801Z",
+    "updatedAt": "2026-03-27T18:24:46.801Z",
+    "__v": 0
+  }
+]

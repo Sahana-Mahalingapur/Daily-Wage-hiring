@@ -10,7 +10,7 @@ const generateToken = (id) => {
 // @route   POST /api/auth/register
 exports.registerUser = async (req, res) => {
     try {
-        const { name, email, password, role, phone, skills, expectedWage } = req.body;
+        const { name, email, password, role, phone, primaryTrade, skills, expectedWage, language, gender, age, experience, qualification } = req.body;
 
         // 1. Check if user already exists
         const userExists = await User.findOne({ email });
@@ -20,13 +20,19 @@ exports.registerUser = async (req, res) => {
 
         // 2. Create the user
         const user = await User.create({
-            name, 
-            email, 
-            password, 
-            role, 
+            name,
+            email,
+            password,
+            role,
             phone,
+            primaryTrade: role === 'worker' ? primaryTrade : undefined,
             skills: role === 'worker' ? skills : undefined,
-            expectedWage: role === 'worker' ? expectedWage : undefined
+            expectedWage: role === 'worker' ? expectedWage : undefined,
+            language: role === 'worker' ? (language || 'en') : 'en',
+            gender: role === 'worker' ? gender : undefined,
+            age: role === 'worker' ? age : undefined,
+            experience: role === 'worker' ? experience : undefined,
+            qualification: role === 'worker' ? qualification : undefined
         });
 
         // 3. Send back user data with token
@@ -35,6 +41,7 @@ exports.registerUser = async (req, res) => {
             name: user.name,
             email: user.email,
             role: user.role,
+            language: user.language,
             token: generateToken(user._id)
         });
     } catch (error) {
@@ -48,7 +55,7 @@ exports.registerUser = async (req, res) => {
 exports.loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
-        
+
         // 1. Find user by email
         const user = await User.findOne({ email });
 
@@ -59,6 +66,7 @@ exports.loginUser = async (req, res) => {
                 name: user.name,
                 email: user.email,
                 role: user.role,
+                language: user.language,
                 token: generateToken(user._id)
             });
         } else {
@@ -66,6 +74,6 @@ exports.loginUser = async (req, res) => {
         }
     } catch (error) {
         console.error("Login Error: ", error);
-        res.status(500).json({ message: 'Server error during login' });
+        res.status(500).json({ message: 'Server error during login: ' + error.message + ' ' + error.stack });
     }
 };
